@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake Shop Order</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 800px;
+        }
+
+        header {
+            background-color: #8b0000; /* Dark Red */
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .cake-display {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+
+        .cake-item {
+            text-align: center;
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 180px; /* Adjust as needed */
+        }
+
+        .cake-item img {
+            width: 100%;
+            height: 120px; /* Adjust as needed */
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .order-form-section, .bill-section {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+
+        .order-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .order-form input[type="number"] {
+            width: calc(100% - 22px); /* Adjust for padding and border */
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #007bff; /* Blue */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .bill-section h2 {
+            color: #28a745; /* Green */
+        }
+
+        #totalPrice {
+            font-size: 24px;
+            font-weight: bold;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CAKE SHOP</h1>
+        </header>
+
+        <section class="cake-display">
+            <div class="cake-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ79wfkSbya_2ZoPim8-0QJYcdXtf2R2vO56A&s" alt="Rainbow Cake">
+                <p>Rainbow Cake - Rs. 300</p>
+            </div>
+            <div class="cake-item">
+                <img src="https://www.tfcakes.in/images/products/230410_112838_043_564.jpg" alt="Chocolate Cake">
+                <p>Chocolate Cake - Rs. 200</p>
+            </div>
+            <div class="cake-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBg21Ks2FLKm_CQG_8_a0fbzLJ_86ZdZ2GUw&s" alt="Red Velvet Cake">
+                <p>Red Velvet Cake - Rs. 250</p>
+            </div>
+            <div class="cake-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT13VTV6r8RzUL9uDJpay_-vPRHWk20AfHE5Q&s" alt="Black Forest Cake">
+                <p>Black Forest Cake - Rs. 350</p>
+            </div>
+        </section>
+
+        <section class="order-form-section">
+            <h2>Order Cake</h2>
+            <div class="order-form">
+                <label for="rainbowQty">Rainbow Cake (Quantity)</label>
+                <input type="number" id="rainbowQty" value="0" min="0">
+
+                <label for="chocolateQty">Chocolate Cake (Quantity)</label>
+                <input type="number" id="chocolateQty" value="0" min="0">
+
+                <label for="redVelvetQty">Red Velvet Cake (Quantity)</label>
+                <input type="number" id="redVelvetQty" value="0" min="0">
+
+                <label for="blackForestQty">Black Forest Cake (Quantity)</label>
+                <input type="number" id="blackForestQty" value="0" min="0">
+
+                <button id="placeOrderBtn">Place Order</button>
+            </div>
+        </section>
+
+        <section class="bill-section">
+            <h2>Purchase Order Bill!!</h2>
+            <p>Total Price: <span id="totalPrice">Rs. 0</span></p>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('placeOrderBtn').addEventListener('click', calculateBill);
+
+        function calculateBill() {
+            const rainbowQty = parseInt(document.getElementById('rainbowQty').value) || 0;
+            const chocolateQty = parseInt(document.getElementById('chocolateQty').value) || 0;
+            const redVelvetQty = parseInt(document.getElementById('redVelvetQty').value) || 0;
+            const blackForestQty = parseInt(document.getElementById('blackForestQty').value) || 0;
+
+            const rainbowPrice = 300;
+            const chocolatePrice = 200;
+            const redVelvetPrice = 250;
+            const blackForestPrice = 350;
+
+            const totalRainbow = rainbowQty * rainbowPrice;
+            const totalChocolate = chocolateQty * chocolatePrice;
+            const totalRedVelvet = redVelvetQty * redVelvetPrice;
+            const totalBlackForest = blackForestQty * blackForestPrice;
+
+            const grandTotal = totalRainbow + totalChocolate + totalRedVelvet + totalBlackForest;
+
+            document.getElementById('totalPrice').textContent = `Rs. ${grandTotal}`;
+        }
+    </script>
+</body>
+</html>
